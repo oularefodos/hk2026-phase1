@@ -1,0 +1,16 @@
+{
+ "phase": "peakprobe",
+ "at": "2026-12-14T18:05:11.947192+00:00",
+ "passed": 0,
+ "failed": 1,
+ "checks": [
+  {
+   "check": "during the peak, batches with 6-7 bits of PoW are refused (429)",
+   "ok": false,
+   "detail": [
+    202,
+    202
+   ]
+  }
+ ]
+}

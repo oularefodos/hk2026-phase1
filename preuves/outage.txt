@@ -1,0 +1,4 @@
+prometheus hk_storage_healthy{n2}=0 after 3 s
+PASS 40 batches accepted while a node is down (no 5xx)
+n2 restarted at 18:05:43
+PASS 40 batches written on N1, N2 and N3

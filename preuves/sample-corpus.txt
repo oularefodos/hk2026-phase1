@@ -1,0 +1,9 @@
+# envoi brut des fixtures (date fixe, horloge serveur active)
+01-normal-batch.json -> 422 clock
+02-mixed-security-batch.json -> 422 clock
+03-secret-leak-batch.json -> 422 clock
+04-invalid-signature-batch.json -> 403 signature
+05-replay-first.json -> 422 clock
+06-replay-copy.json -> 422 clock
+07-insufficient-pow-batch.json -> 429 pow
+08-clock-skew-future.json -> 422 clock

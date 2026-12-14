@@ -1,0 +1,15 @@
+{
+ "phase": "send",
+ "at": "2026-12-14T18:05:27.688846+00:00",
+ "passed": 1,
+ "failed": 0,
+ "checks": [
+  {
+   "check": "40 batches accepted while a node is down (no 5xx)",
+   "ok": true,
+   "detail": {
+    "202": 40
+   }
+  }
+ ]
+}

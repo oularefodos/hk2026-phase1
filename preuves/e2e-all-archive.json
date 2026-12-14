@@ -1,0 +1,1993 @@
+{
+ "phase": "all",
+ "at": "2026-12-14T18:13:18.869978+00:00",
+ "passed": 79,
+ "failed": 0,
+ "checks": [
+  {
+   "check": "health answers 200 with hot/n1/n2/n3",
+   "ok": true,
+   "detail": {
+    "status": "healthy",
+    "timestamp": "2026-12-14T18:13:01.608602Z",
+    "dependencies": {
+     "hot": {
+      "status": "healthy",
+      "latency_ms": 1.27
+     },
+     "n1": {
+      "status": "healthy",
+      "latency_ms": 4.34
+     },
+     "n2": {
+      "status": "healthy",
+      "latency_ms": 4.07
+     },
+     "n3": {
+      "status": "healthy",
+      "latency_ms": 4.14
+     }
+    }
+   }
+  },
+  {
+   "check": "fresh normal batch accepted (202)",
+   "ok": true,
+   "detail": {
+    "status": "accepted",
+    "batch_id": "06dc64e5-153c-46ce-93b1-e056ac89748f",
+    "events": 100,
+    "merkle_root": "afe59a336c73090d600304e72cd82ec7addafb586f109640cbee344077785329",
+    "custody_seq": 1,
+    "custody_hash": "230e27b926c6714d4dbf03b4e389b5e3899f6242b529aa2661a57545572ec536"
+   }
+  },
+  {
+   "check": "fresh mixed batch accepted (202)",
+   "ok": true,
+   "detail": {
+    "status": "accepted",
+    "batch_id": "e38c3c4e-6cd9-46c9-b25f-23d3cd9d71b8",
+    "events": 100,
+    "merkle_root": "df8fcdd38b432c634f9aed872f0f01b7588a4cb65e36bb80bf65d14bce697aad",
+    "custody_seq": 2,
+    "custody_hash": "955f6e8267c2d095f93d199c2b0a20a069a1b8e93ed9beae19a492061bc02671"
+   }
+  },
+  {
+   "check": "fresh secret_leak batch accepted (202)",
+   "ok": true,
+   "detail": {
+    "status": "accepted",
+    "batch_id": "9400b19d-4dac-428d-aca3-f441eadf3cf6",
+    "events": 100,
+    "merkle_root": "b55e54896db662b8305f6362b4aa2858232342ce83acd4430c627713a228044f",
+    "custody_seq": 3,
+    "custody_hash": "60a1fdd3f18a9495e57f5f6302ba4d06ddc4888c17dd275c970cea2171eda2ea"
+   }
+  },
+  {
+   "check": "fresh ddos batch accepted (202)",
+   "ok": true,
+   "detail": {
+    "status": "accepted",
+    "batch_id": "0d10b74b-eeb7-4463-9a1a-6ad21a964bb0",
+    "events": 100,
+    "merkle_root": "3256697b9a261f241708f5d6d2cd814e91c11d31aa5d32e0b7127d5f240e83bf",
+    "custody_seq": 4,
+    "custody_hash": "c18f078753a793628d46417785cc5162052e5a6c540bf911b8800eaa3aca0d54"
+   }
+  },
+  {
+   "check": "fresh brute_force batch accepted (202)",
+   "ok": true,
+   "detail": {
+    "status": "accepted",
+    "batch_id": "4e7db3cc-6f2e-4679-b148-572c66b31eac",
+    "events": 100,
+    "merkle_root": "002b3afcdbaf48af7c3f12c70a71b2eaa2d864ec0e87929c7cf047de6ef51a06",
+    "custody_seq": 5,
+    "custody_hash": "7dd15012894c2e3021d1cbea6f9693d667847e9201698ba1f61454f84c043ba8"
+   }
+  },
+  {
+   "check": "fresh sqli batch accepted (202)",
+   "ok": true,
+   "detail": {
+    "status": "accepted",
+    "batch_id": "bd8bd7ab-4066-45ad-b9ba-b83604d45518",
+    "events": 100,
+    "merkle_root": "0b36e02fe689384946d4aab84f15aec85d94571f713b20e7ec5f2cebb038dc17",
+    "custody_seq": 6,
+    "custody_hash": "7a57d630bc2dd3e771f32234168c672353b4e6b37678630fde504fe8321edee0"
+   }
+  },
+  {
+   "check": "same batch sent again refused as replay (409)",
+   "ok": true,
+   "detail": {
+    "status": "rejected",
+    "cause": "replay",
+    "detail": "batch_id already accepted",
+    "batch_id": "06dc64e5-153c-46ce-93b1-e056ac89748f"
+   }
+  },
+  {
+   "check": "refused: invalid signature -> 403",
+   "ok": true,
+   "detail": {
+    "got": 403,
+    "body": {
+     "status": "rejected",
+     "cause": "signature",
+     "detail": "invalid ECDSA signature",
+     "batch_id": "0f969d2f-ce94-4a5f-aeac-5bc57d43e24b"
+    }
+   }
+  },
+  {
+   "check": "refused: invalid signature leaves no event, no custody, no object, one rejection",
+   "ok": true,
+   "detail": {
+    "events": 0,
+    "custody": 0,
+    "stored": false,
+    "rejection": [
+     [
+      "signature",
+      403
+     ]
+    ]
+   }
+  },
+  {
+   "check": "refused: insufficient proof of work -> 429",
+   "ok": true,
+   "detail": {
+    "got": 429,
+    "body": {
+     "status": "rejected",
+     "cause": "pow",
+     "detail": "proof of work below 6 bits",
+     "batch_id": "5418959f-1c25-408e-b0eb-0191089cff92"
+    }
+   }
+  },
+  {
+   "check": "refused: insufficient proof of work leaves no event, no custody, no object, one rejection",
+   "ok": true,
+   "detail": {
+    "events": 0,
+    "custody": 0,
+    "stored": false,
+    "rejection": [
+     [
+      "pow",
+      429
+     ]
+    ]
+   }
+  },
+  {
+   "check": "refused: content changed after the hash -> 422",
+   "ok": true,
+   "detail": {
+    "got": 422,
+    "body": {
+     "status": "rejected",
+     "cause": "hash",
+     "detail": "payload_hash does not match the canonical logs",
+     "batch_id": "fad6f2eb-2702-4ea7-baa9-416feffe38f0"
+    }
+   }
+  },
+  {
+   "check": "refused: content changed after the hash leaves no event, no custody, no object, one rejection",
+   "ok": true,
+   "detail": {
+    "events": 0,
+    "custody": 0,
+    "stored": false,
+    "rejection": [
+     [
+      "hash",
+      422
+     ]
+    ]
+   }
+  },
+  {
+   "check": "refused: other signing key -> 403",
+   "ok": true,
+   "detail": {
+    "got": 403,
+    "body": {
+     "status": "rejected",
+     "cause": "key",
+     "detail": "public key is not the trusted generator key",
+     "batch_id": "0fba56a1-9b49-4eae-824c-8bbeb9ab023f"
+    }
+   }
+  },
+  {
+   "check": "refused: other signing key leaves no event, no custody, no object, one rejection",
+   "ok": true,
+   "detail": {
+    "events": 0,
+    "custody": 0,
+    "stored": false,
+    "rejection": [
+     [
+      "key",
+      403
+     ]
+    ]
+   }
+  },
+  {
+   "check": "refused: clock 5 minutes ahead -> 422",
+   "ok": true,
+   "detail": {
+    "got": 422,
+    "body": {
+     "status": "rejected",
+     "cause": "clock",
+     "detail": "created_at is more than 120 s away from the server clock",
+     "batch_id": "07e63a79-e0ed-44b1-b311-c264d59134c5"
+    }
+   }
+  },
+  {
+   "check": "refused: clock 5 minutes ahead leaves no event, no custody, no object, one rejection",
+   "ok": true,
+   "detail": {
+    "events": 0,
+    "custody": 0,
+    "stored": false,
+    "rejection": [
+     [
+      "clock",
+      422
+     ]
+    ]
+   }
+  },
+  {
+   "check": "refused: clock 5 minutes behind -> 422",
+   "ok": true,
+   "detail": {
+    "got": 422,
+    "body": {
+     "status": "rejected",
+     "cause": "clock",
+     "detail": "created_at is more than 120 s away from the server clock",
+     "batch_id": "192e9249-0b10-49c1-b00c-080127a5e93a"
+    }
+   }
+  },
+  {
+   "check": "refused: clock 5 minutes behind leaves no event, no custody, no object, one rejection",
+   "ok": true,
+   "detail": {
+    "events": 0,
+    "custody": 0,
+    "stored": false,
+    "rejection": [
+     [
+      "clock",
+      422
+     ]
+    ]
+   }
+  },
+  {
+   "check": "refused: missing field -> 422",
+   "ok": true,
+   "detail": {
+    "got": 422,
+    "body": {
+     "status": "rejected",
+     "cause": "structure",
+     "detail": "logs[0]: event fields differ from event.schema.json",
+     "batch_id": "2ce038bb-5180-4471-9be4-b120e3515951"
+    }
+   }
+  },
+  {
+   "check": "refused: missing field leaves no event, no custody, no object, one rejection",
+   "ok": true,
+   "detail": {
+    "events": 0,
+    "custody": 0,
+    "stored": false,
+    "rejection": [
+     [
+      "structure",
+      422
+     ]
+    ]
+   }
+  },
+  {
+   "check": "refused: empty logs list -> 422",
+   "ok": true,
+   "detail": {
+    "got": 422,
+    "body": {
+     "status": "rejected",
+     "cause": "structure",
+     "detail": "logs must hold 1 to 500 events",
+     "batch_id": "9831fc59-3fa7-4bbe-acd8-e8924f491567"
+    }
+   }
+  },
+  {
+   "check": "refused: empty logs list leaves no event, no custody, no object, one rejection",
+   "ok": true,
+   "detail": {
+    "events": 0,
+    "custody": 0,
+    "stored": false,
+    "rejection": [
+     [
+      "structure",
+      422
+     ]
+    ]
+   }
+  },
+  {
+   "check": "refused: weak PoW + changed content -> PoW first -> 429",
+   "ok": true,
+   "detail": {
+    "got": 429,
+    "body": {
+     "status": "rejected",
+     "cause": "pow",
+     "detail": "proof of work below 6 bits",
+     "batch_id": "c6fd14b9-d7ef-4a04-a9a7-d8404794492c"
+    }
+   }
+  },
+  {
+   "check": "refused: weak PoW + changed content -> PoW first leaves no event, no custody, no object, one rejection",
+   "ok": true,
+   "detail": {
+    "events": 0,
+    "custody": 0,
+    "stored": false,
+    "rejection": [
+     [
+      "pow",
+      429
+     ]
+    ]
+   }
+  },
+  {
+   "check": "refused: changed content + bad signature -> hash first -> 422",
+   "ok": true,
+   "detail": {
+    "got": 422,
+    "body": {
+     "status": "rejected",
+     "cause": "hash",
+     "detail": "payload_hash does not match the canonical logs",
+     "batch_id": "430e072f-3e29-4fdd-aa9b-26864c073fd9"
+    }
+   }
+  },
+  {
+   "check": "refused: changed content + bad signature -> hash first leaves no event, no custody, no object, one rejection",
+   "ok": true,
+   "detail": {
+    "events": 0,
+    "custody": 0,
+    "stored": false,
+    "rejection": [
+     [
+      "hash",
+      422
+     ]
+    ]
+   }
+  },
+  {
+   "check": "refused: other key + stale clock -> key first -> 403",
+   "ok": true,
+   "detail": {
+    "got": 403,
+    "body": {
+     "status": "rejected",
+     "cause": "key",
+     "detail": "public key is not the trusted generator key",
+     "batch_id": "5bccebee-e18c-4916-b76c-0a6f5463052d"
+    }
+   }
+  },
+  {
+   "check": "refused: other key + stale clock -> key first leaves no event, no custody, no object, one rejection",
+   "ok": true,
+   "detail": {
+    "events": 0,
+    "custody": 0,
+    "stored": false,
+    "rejection": [
+     [
+      "key",
+      403
+     ]
+    ]
+   }
+  },
+  {
+   "check": "one rejections row per refused batch",
+   "ok": true,
+   "detail": {
+    "added": 11
+   }
+  },
+  {
+   "check": "rejections hold a 16-hex pseudonym, never the sender in clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "100 batches sent in parallel all accepted",
+   "ok": true,
+   "detail": {
+    "202": 100
+   }
+  },
+  {
+   "check": "custody chain has one branch and every hash recomputes by hand",
+   "ok": true,
+   "detail": {
+    "rows": 106
+   }
+  },
+  {
+   "check": "Merkle root of each batch recomputes from the original logs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "106 batches written on N1, N2 and N3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the three copies are identical and match the recorded SHA-256",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "n2: deleting the archived version is refused (WORM)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "n2: an overwrite only adds a version, the recorded version is unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "n3: deleting the archived version is refused (WORM)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "n3: an overwrite only adds a version, the recorded version is unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "corrupted N1 object detected within 15 s",
+   "ok": true,
+   "detail": {
+    "seconds": 10.7
+   }
+  },
+  {
+   "check": "incident closed as restored",
+   "ok": true,
+   "detail": {
+    "rows": [
+     [
+      "restored",
+      "f3a6e3c680e3734f97a49f3cce4dcdac095b6f8b7fd9d2f50ad782779375e029"
+     ]
+    ],
+    "took": 10.81405782699585
+   }
+  },
+  {
+   "check": "N1 copy identical to N2 after repair",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "incident and restore written to the audit log",
+   "ok": true,
+   "detail": [
+    [
+     "integrity_incident",
+     "failed"
+    ],
+    [
+     "restore",
+     "success"
+    ]
+   ]
+  },
+  {
+   "check": "search without headers refused (403)",
+   "ok": true,
+   "detail": {
+    "status": "denied",
+    "reason": "role",
+    "detail": "X-HK-Role: investigator is required"
+   }
+  },
+  {
+   "check": "search with a too-short reason refused (403)",
+   "ok": true,
+   "detail": {
+    "status": "denied",
+    "reason": "reason",
+    "detail": "X-HK-Reason must be 20 to 300 characters"
+   }
+  },
+  {
+   "check": "refused searches are audited",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "legit search answers 200 with masked content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "masked answer holds no clear IP, subject or actor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Merkle proof verifies by hand",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "custody part present with chain_valid",
+   "ok": true,
+   "detail": {
+    "batch_id": "06dc64e5-153c-46ce-93b1-e056ac89748f",
+    "source_module": "hk2026-generator-dev",
+    "received_at": "2026-12-14T18:13:01.790496Z",
+    "created_at": "2026-12-14T18:13:01Z",
+    "storage_nodes": [
+     "n1",
+     "n2",
+     "n3"
+    ],
+    "chain_valid": true,
+    "signature_valid": true,
+    "integrity_status": "valid",
+    "seq": 1,
+    "custody_hash": "230e27b926c6714d4dbf03b4e389b5e3899f6242b529aa2661a57545572ec536"
+   }
+  },
+  {
+   "check": "one approval: no decrypted content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "both approvals: decrypted content returned",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "decrypted access and denied decrypt are audited",
+   "ok": true,
+   "detail": [
+    [
+     "allowed"
+    ],
+    [
+     "denied"
+    ]
+   ]
+  },
+  {
+   "check": "mass export (1000 per page) refused (403)",
+   "ok": true,
+   "detail": {
+    "status": "denied",
+    "reason": "export",
+    "detail": "more than 100 results per page"
+   }
+  },
+  {
+   "check": "page 6 refused (403)",
+   "ok": true,
+   "detail": {
+    "status": "denied",
+    "reason": "export",
+    "detail": "more than 5 pages for one query"
+   }
+  },
+  {
+   "check": "csv export refused (403)",
+   "ok": true,
+   "detail": {
+    "status": "denied",
+    "reason": "export",
+    "detail": "bulk export is not offered"
+   }
+  },
+  {
+   "check": "refused exports are audited",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "search by clear IP works through its pseudonym",
+   "ok": true,
+   "detail": {
+    "query": "198.51.100.115",
+    "total": 17,
+    "page": 1,
+    "page_size": 100,
+    "decrypted": false,
+    "results": [
+     {
+      "log": {
+       "log_id": "8ab09f28-ab53-4080-b393-49d4a11d3bd1",
+       "batch_id": "ff4dec53-b75c-446e-b3e9-fbec6a984f6c",
+       "leaf_index": 25,
+       "content": "{\"timestamp\": \"2026-12-14T18:13:09Z\", \"source_type\": \"ssh\", \"source_node\": \"node-02\", \"event_type\": \"normal\", \"action\": \"update_record\", \"status\": 200, \"src_ip_pseudo\": \"17dba425aafd2103\", \"dst_ip_pseudo\": \"9a832cf4f197cbb8\", \"subject_pseudo\": \"c0110196bf101e47\", \"actor_pseudo\": \"f8807b693379780d\", \"text\": \"Op\u00e9ration locale termin\u00e9e\"}",
+       "decrypted": false
+      },
+      "merkle_proof": {
+       "leaf_hash": "0782888b80858c707c86d62dc5e8b1e4a03fe01478976d6933d545d784cf0f34",
+       "siblings": [
+        {
+         "position": "left",
+         "hash": "41c271840d7bb727bbc0a08e4a6b3bbb22393f01b6c526520f3da4a7b4b21b99"
+        },
+        {
+         "position": "right",
+         "hash": "6bdb75542d7c929e4a88eac2d79f27cea97ae2da1552b022fda7a788ec89e078"
+        },
+        {
+         "position": "right",
+         "hash": "1d3f8a8493f6ee3400479cf7808df2d7fc7370c10cf9f2cd85b0ba48bf534033"
+        },
+        {
+         "position": "left",
+         "hash": "5fe0228534f2897f42448590b202acbdab905f363da0a449b586659f1d85edd4"
+        },
+        {
+         "position": "left",
+         "hash": "a97c7d4840ecc1618e64e301ea257b8878eadeada58a6724a2fc6b24a7146706"
+        },
+        {
+         "position": "right",
+         "hash": "b979fe325af46a2f082db0efd3c4ed50aad7c6859464c35a8ffd17ebebd18c39"
+        }
+       ],
+       "root": "b01fa9e5a6d0c140489e655e84db91cf7f22592bb5a92b3bab294510bbf10b7b",
+       "valid": true
+      },
+      "custody": {
+       "batch_id": "ff4dec53-b75c-446e-b3e9-fbec6a984f6c",
+       "source_module": "hk2026-generator-dev",
+       "received_at": "2026-12-14T18:13:04.396939Z",
+       "created_at": "2026-12-14T18:13:03Z",
+       "storage_nodes": [
+        "n1",
+        "n2",
+        "n3"
+       ],
+       "chain_valid": true,
+       "signature_valid": true,
+       "integrity_status": "valid",
+       "seq": 102,
+       "custody_hash": "ba24c49064702c590d3414c22cfd5bd4b450d25dd6dc9d3a7ce9977f3185de00"
+      }
+     },
+     {
+      "log": {
+       "log_id": "45bd7977-ee79-44e5-b9f0-b5f1cfe3d93a",
+       "batch_id": "d0fca6e6-12b5-4b65-869b-1e6232614347",
+       "leaf_index": 17,
+       "content": "{\"timestamp\": \"2026-12-14T18:13:07Z\", \"source_type\": \"db\", \"source_node\": \"node-03\", \"event_type\": \"sqli\", \"action\": \"SELECT rejected\", \"status\": 403, \"src_ip_pseudo\": \"17dba425aafd2103\", \"dst_ip_pseudo\": \"04161cbd0564e838\", \"subject_pseudo\": \"c33eeb454a2057e0\", \"actor_pseudo\": \"e9da1e81aa34575d\", \"text\": \"Motif SQL suspect d\u00e9tect\u00e9: UNION SELECT\"}",
+       "decrypted": false
+      },
+      "merkle_proof": {
+       "leaf_hash": "f043879f9d3114e7bf13c62268e7631b54397820ab1c0f861aa54c2863f2ada5",
+       "siblings": [
+        {
+         "position": "left",
+         "hash": "e341deaf59fe1c88f67dea2b132446441708b06bbb694b0eab01e7abd4bde249"
+        },
+        {
+         "position": "right",
+         "hash": "ebea850e15be485b40feceab2d53e851a7d5bb4b1c7c0eb570ccf74fb577764a"
+        },
+        {
+         "position": "right",
+         "hash": "4fa6715c9baf74c4fbc2c6e4ba98cfe8125483ee003d890c8198d17171134bf9"
+        },
+        {
+         "position": "right",
+         "hash": "351f5d46e238cfb1755bd7f67dfee3192fc40067be43a139784203c01e101f10"
+        },
+        {
+         "position": "left",
+         "hash": "2e071ff48a5c3069726a1814b11660036d3ec581521ea608309fedc15d28e259"
+        },
+        {
+         "position": "right",
+         "hash": "d68825489b43892ff3cdac2e2532504efb63bf51b7bfe184b50934dd6d95649a"
+        }
+       ],
+       "root": "a5564bd8ab8e3d51331e1a10eff5b9f3c0215ddd97e99e23d49e6cbe7c61039d",
+       "valid": true
+      },
+      "custody": {
+       "batch_id": "d0fca6e6-12b5-4b65-869b-1e6232614347",
+       "source_module": "hk2026-generator-dev",
+       "received_at": "2026-12-14T18:13:04.312216Z",
+       "created_at": "2026-12-14T18:13:03Z",
+       "storage_nodes": [
+        "n1",
+        "n2",
+        "n3"
+       ],
+       "chain_valid": true,
+       "signature_valid": true,
+       "integrity_status": "valid",
+       "seq": 93,
+       "custody_hash": "f995c58818e368f536b9091f720f41c00c5c40a1d60ede4607ee624105951fa4"
+      }
+     },
+     {
+      "log": {
+       "log_id": "ec6fde4a-9e2c-4caf-b8a7-baa2cc580674",
+       "batch_id": "7655c9a5-831f-4ee1-a041-c1590cddd0b1",
+       "leaf_index": 2,
+       "content": "{\"timestamp\": \"2026-12-14T18:13:03Z\", \"source_type\": \"ssh\", \"source_node\": \"node-04\", \"event_type\": \"brute_force\", \"action\": \"login_failed\", \"status\": 401, \"src_ip_pseudo\": \"17dba425aafd2103\", \"dst_ip_pseudo\": \"6a91f313b765ba6b\", \"subject_pseudo\": \"96f651b270ae5725\", \"actor_pseudo\": \"b99907035e91e3a2\", \"text\": \"\u00c9chec d\u2019authentification r\u00e9p\u00e9t\u00e9\"}",
+       "decrypted": false
+      },
+      "merkle_proof": {
+       "leaf_hash": "cbcaf93573635a4e6e4dca1fe7208dc6688ba4b603451d292581ffe0044572b5",
+       "siblings": [
+        {
+         "position": "right",
+         "hash": "572348c8bc346a867896452d5178c100566c5027815a75749ae35c349a88cbfe"
+        },
+        {
+         "position": "left",
+         "hash": "66839750355f214b3812e09083f4305fb11704c6893d681545653d8f6e4aa24e"
+        },
+        {
+         "position": "right",
+         "hash": "41dd407e2011b30669c5dbb5c17e2dcff8190f93a7a6cf0f0709e9afa0d23c39"
+        },
+        {
+         "position": "right",
+         "hash": "438e6b0257f486396b24e02c681978c3c197d1d351b9b2eedcc29abace29fde9"
+        },
+        {
+         "position": "right",
+         "hash": "bfdb74521f167018691fb65fbf7b3947dc9c5bbea4812ffd672397679fec4bab"
+        },
+        {
+         "position": "right",
+         "hash": "0e488f18dbcfc1b65ba2623e9bb0041f13be52a564c4f9123a90175925bb8c21"
+        }
+       ],
+       "root": "93240bcae8a69cbd984443607362b38a5553d1ba3baecb17515c59fbc916aa26",
+       "valid": true
+      },
+      "custody": {
+       "batch_id": "7655c9a5-831f-4ee1-a041-c1590cddd0b1",
+       "source_module": "hk2026-generator-dev",
+       "received_at": "2026-12-14T18:13:04.260457Z",
+       "created_at": "2026-12-14T18:13:03Z",
+       "storage_nodes": [
+        "n1",
+        "n2",
+        "n3"
+       ],
+       "chain_valid": true,
+       "signature_valid": true,
+       "integrity_status": "valid",
+       "seq": 86,
+       "custody_hash": "6b7b8c30b4293a71c86d74cf561bdc33dec88060baf6abf59ac9dae4be2ecceb"
+      }
+     },
+     {
+      "log": {
+       "log_id": "f62b7e7b-5397-473d-862e-9b7425ea34f8",
+       "batch_id": "156decd3-6eb8-4324-9fe4-0faf07044962",
+       "leaf_index": 37,
+       "content": "{\"timestamp\": \"2026-12-14T18:13:12Z\", \"source_type\": \"ssh\", \"source_node\": \"node-06\", \"event_type\": \"normal\", \"action\": \"update_record\", \"status\": 201, \"src_ip_pseudo\": \"17dba425aafd2103\", \"dst_ip_pseudo\": \"5d188c7dc5d8e9ea\", \"subject_pseudo\": \"d3cca2b59ba341db\", \"actor_pseudo\": \"9542fccb4ba081f3\", \"text\": \"Op\u00e9ration locale termin\u00e9e\"}",
+       "decrypted": false
+      },
+      "merkle_proof": {
+       "leaf_hash": "9b87f9304b4932f460eca134503437fbbc2384048e71488cfecbf6759853be3e",
+       "siblings": [
+        {
+         "position": "left",
+         "hash": "f349df1a83b3d3d3c4a31f458fa6c7138bce4af88366a7d59420bb42b78db399"
+        },
+        {
+         "position": "right",
+         "hash": "3ce244012d794ca8436beaf2c45d1a5d1c2bcaf1d0f9d292d0a06b51230487a0"
+        },
+        {
+         "position": "left",
+         "hash": "7b6e0620e31f05c1ecc5bff3bb551203ead1f7d1a1cd91958648549b949eb642"
+        },
+        {
+         "position": "right",
+         "hash": "5ceb5aefd281308e9c38fc70c60459f553a40c0f92b065e90c3a803a4e8e12fd"
+        },
+        {
+         "position": "right",
+         "hash": "2ade5df5e57fbfd8bc29450cc627694106aa83a1304449d0f4bd89b8dda51ba3"
+        },
+        {
+         "position": "left",
+         "hash": "7ffdd58ae99076345ded2f269e1ecedb42fdd33a096bcbb43173a58928d3a097"
+        }
+       ],
+       "root": "7a750c47e62577595dcd54125a66fb79029004184064f23fefa6a1cce6fb3d4a",
+       "valid": true
+      },
+      "custody": {
+       "batch_id": "156decd3-6eb8-4324-9fe4-0faf07044962",
+       "source_module": "hk2026-generator-dev",
+       "received_at": "2026-12-14T18:13:04.258433Z",
+       "created_at": "2026-12-14T18:13:03Z",
+       "storage_nodes": [
+        "n1",
+        "n2",
+        "n3"
+       ],
+       "chain_valid": true,
+       "signature_valid": true,
+       "integrity_status": "valid",
+       "seq": 85,
+       "custody_hash": "030802275f586ed8833e46c01c63fbb00cdb66cace14b81a4fc8ee46c5c5f733"
+      }
+     },
+     {
+      "log": {
+       "log_id": "e2a6db20-c1b9-48c9-af32-d5c9eaf60bae",
+       "batch_id": "37142ac3-82de-4cad-a13e-cc85cfbbba79",
+       "leaf_index": 19,
+       "content": "{\"timestamp\": \"2026-12-14T18:13:07Z\", \"source_type\": \"ssh\", \"source_node\": \"node-03\", \"event_type\": \"normal\", \"action\": \"list_items\", \"status\": 204, \"src_ip_pseudo\": \"17dba425aafd2103\", \"dst_ip_pseudo\": \"ad8a947073b05214\", \"subject_pseudo\": \"57b8b46a5c068882\", \"actor_pseudo\": \"8a3f79de8964485a\", \"text\": \"Op\u00e9ration locale termin\u00e9e\"}",
+       "decrypted": false
+      },
+      "merkle_proof": {
+       "leaf_hash": "e57d4bca00c502935ec2652e0e4d0019c80a1d55dc6990eb5e68af62df89c044",
+       "siblings": [
+        {
+         "position": "left",
+         "hash": "1353500ba427f0539996b85445922b3e32f2b6197835903b75b7d92dd3175380"
+        },
+        {
+         "position": "left",
+         "hash": "d048654c6f6bc3255b262f4471228e0056b515dafb61ed854c1d3e460d9a93f6"
+        },
+        {
+         "position": "right",
+         "hash": "9a635ecc206daf41320e778826eb43964228606ab7e60ebe612092bb86baf2a8"
+        },
+        {
+         "position": "right",
+         "hash": "c6845fadaacb727f1dbd8be9085fde563cda8c75078738c6a91c270eea277246"
+        },
+        {
+         "position": "left",
+         "hash": "6b79d674b722939a891cc9982c3902a52460ffb646e990887ec4fd544a7cccbf"
+        },
+        {
+         "position": "right",
+         "hash": "f0c91f3df0165a3b1ad9742ef5d92e96bceea10f1708004dc52005e020ca5f51"
+        }
+       ],
+       "root": "1d48478d644572d96e16db8f053e0f65b9c54ff6f02968de0d00856e89df8a46",
+       "valid": true
+      },
+      "custody": {
+       "batch_id": "37142ac3-82de-4cad-a13e-cc85cfbbba79",
+       "source_module": "hk2026-generator-dev",
+       "received_at": "2026-12-14T18:13:04.113011Z",
+       "created_at": "2026-12-14T18:13:03Z",
+       "storage_nodes": [
+        "n1",
+        "n2",
+        "n3"
+       ],
+       "chain_valid": true,
+       "signature_valid": true,
+       "integrity_status": "valid",
+       "seq": 78,
+       "custody_hash": "f8cb1833e118797f07383e59e8c4eda550bf15f5d15c66697bf95f7e74e4b5e8"
+      }
+     },
+     {
+      "log": {
+       "log_id": "4251e36d-f77a-4140-b18d-1cf1e103441b",
+       "batch_id": "9d2c8e7c-eb6a-4bc7-b80d-362bdf9252cf",
+       "leaf_index": 23,
+       "content": "{\"timestamp\": \"2026-12-14T18:13:08Z\", \"source_type\": \"http\", \"source_node\": \"node-02\", \"event_type\": \"normal\", \"action\": \"update_record\", \"status\": 200, \"src_ip_pseudo\": \"17dba425aafd2103\", \"dst_ip_pseudo\": \"1a8d6f31e1cb99fe\", \"subject_pseudo\": \"7c850eaa4a515cf3\", \"actor_pseudo\": \"8965c4431d124fab\", \"text\": \"Op\u00e9ration locale termin\u00e9e\"}",
+       "decrypted": false
+      },
+      "merkle_proof": {
+       "leaf_hash": "87be5a58cc1e0574f974df8ec95d557c89ecdce6c4072cc8464ace725713f72f",
+       "siblings": [
+        {
+         "position": "left",
+         "hash": "5e7ef413352437685105e5048f0b422ae9e7c6c3a72bdaebafc1940a0d948f11"
+        },
+        {
+         "position": "left",
+         "hash": "c58675dafc115e3c153056622f54b6715c2339db5231a7e11931241cf7b7506e"
+        },
+        {
+         "position": "left",
+         "hash": "e9b9de09cffed417ecad76c9583eee1c40fb6e21f61106e76964c5e014cf0749"
+        },
+        {
+         "position": "right",
+         "hash": "bbfdf7959d87d003874244535463858eca50bf5eed65037fc1e690d1e005eb77"
+        },
+        {
+         "position": "left",
+         "hash": "40ef630e80722bceb40fa395ee02bd5666e448e0cd6c68db682d35ed1ac1858a"
+        },
+        {
+         "position": "right",
+         "hash": "6b3153777e16fcfb96328ab551ef55551aebd656bd1ee37704123ccf071ccdc0"
+        }
+       ],
+       "root": "6c350bbcfd098cc814986def0774ec6da2b44211dd503f7aea772b86cb4956cd",
+       "valid": true
+      },
+      "custody": {
+       "batch_id": "9d2c8e7c-eb6a-4bc7-b80d-362bdf9252cf",
+       "source_module": "hk2026-generator-dev",
+       "received_at": "2026-12-14T18:13:03.934153Z",
+       "created_at": "2026-12-14T18:13:03Z",
+       "storage_nodes": [
+        "n1",
+        "n2",
+        "n3"
+       ],
+       "chain_valid": true,
+       "signature_valid": true,
+       "integrity_status": "valid",
+       "seq": 62,
+       "custody_hash": "88d1f9329703af2876400b6e175122e0b04a735163262514d71d5477f3434754"
+      }
+     },
+     {
+      "log": {
+       "log_id": "12eb3cf8-a409-4135-b5b8-29523c8523fc",
+       "batch_id": "86d0f382-50da-4e11-ba6b-595764b1536e",
+       "leaf_index": 24,
+       "content": "{\"timestamp\": \"2026-12-14T18:13:09Z\", \"source_type\": \"http\", \"source_node\": \"node-04\", \"event_type\": \"normal\", \"action\": \"read_profile\", \"status\": 200, \"src_ip_pseudo\": \"17dba425aafd2103\", \"dst_ip_pseudo\": \"38ae9b499675df0f\", \"subject_pseudo\": \"dea333624570cda1\", \"actor_pseudo\": \"257d32b20a04d5d0\", \"text\": \"Op\u00e9ration locale termin\u00e9e\"}",
+       "decrypted": false
+      },
+      "merkle_proof": {
+       "leaf_hash": "dcc1405f8d45dba980bef379d5ca4b8e53539406ac5debacca0efd55a9567926",
+       "siblings": [
+        {
+         "position": "right",
+         "hash": "84e5d38efe6d8ca225af42170acfdeb506892a2cb801222730032926d54509ee"
+        },
+        {
+         "position": "right",
+         "hash": "6520266e9c085be75e2b98e6ad03c5a9050d10b13ca2c21a7516d347ac7ddbdb"
+        },
+        {
+         "position": "right",
+         "hash": "f5427adb4a33cfa655041941ae1c75e77413a3e3bbcec41f8f1f9f1a936f1254"
+        },
+        {
+         "position": "left",
+         "hash": "3f958638d4509cf8e8819746dbc46fae9d484e69192127667f857949fa114aca"
+        },
+        {
+         "position": "left",
+         "hash": "cb5f48f8f54ec41635a6a8a90623a43d5c407956483aa03e7f0c256d1df82955"
+        },
+        {
+         "position": "right",
+         "hash": "6e63fc4bc43291e1851e9f8cc087ea8b4db5ba9e91f9e350d04665a8ff008578"
+        }
+       ],
+       "root": "a72dae24dc84698b6b19b5e4da89a5d1f2326afb7204fa95a5de32f7d455e2e1",
+       "valid": true
+      },
+      "custody": {
+       "batch_id": "86d0f382-50da-4e11-ba6b-595764b1536e",
+       "source_module": "hk2026-generator-dev",
+       "received_at": "2026-12-14T18:13:03.768127Z",
+       "created_at": "2026-12-14T18:13:03Z",
+       "storage_nodes": [
+        "n1",
+        "n2",
+        "n3"
+       ],
+       "chain_valid": true,
+       "signature_valid": true,
+       "integrity_status": "valid",
+       "seq": 49,
+       "custody_hash": "608a07a088ad778b8d774b032ee1e13648b9f94c976fb7fa10a623f2ade27de2"
+      }
+     },
+     {
+      "log": {
+       "log_id": "bc0de144-7f82-4f11-b9ab-576ed70bd362",
+       "batch_id": "b3721af3-e0b7-4e7b-8ead-1dbd1aa495ef",
+       "leaf_index": 33,
+       "content": "{\"timestamp\": \"2026-12-14T18:13:11Z\", \"source_type\": \"ssh\", \"source_node\": \"node-04\", \"event_type\": \"brute_force\", \"action\": \"login_failed\", \"status\": 401, \"src_ip_pseudo\": \"17dba425aafd2103\", \"dst_ip_pseudo\": \"0bcb97cf42bc3e23\", \"subject_pseudo\": \"b9cac65e78c4b7f4\", \"actor_pseudo\": \"136aed263713bad9\", \"text\": \"\u00c9chec d\u2019authentification r\u00e9p\u00e9t\u00e9\"}",
+       "decrypted": false
+      },
+      "merkle_proof": {
+       "leaf_hash": "c34baed046cf4af72a315dd5b122cdf75bb7b842a46a125ad2d7a3adbc9cfec0",
+       "siblings": [
+        {
+         "position": "left",
+         "hash": "b92054e7c1d302a4c49db093ce01c8d702e7ef15db0c511e16b970072865c5dc"
+        },
+        {
+         "position": "right",
+         "hash": "3b2d77f7b50bab35ea09062f2b1ef93e14a1b36a44ae9d990f4a62ed50514bdd"
+        },
+        {
+         "position": "right",
+         "hash": "5825c90f2fcc1d401c8bc3def31c9a2153f9d034b127e07b9a2201a1ba6b1a66"
+        },
+        {
+         "position": "right",
+         "hash": "5ba68ef0aae9dec90254f021169f502e44df51cea88677edae25633085c35b53"
+        },
+        {
+         "position": "right",
+         "hash": "bfda5c9184c7c7ed90b399cc645381321506678b9461b281ef18fa2781d933f3"
+        },
+        {
+         "position": "left",
+         "hash": "6ce73d61177f348e31c249e25bf4e905c21dafce99a24d7dd1f270f7f85c8abd"
+        }
+       ],
+       "root": "ce99827560df6250d513d5c9c5524d9022ee9680871cd7da86b72dc10c498006",
+       "valid": true
+      },
+      "custody": {
+       "batch_id": "b3721af3-e0b7-4e7b-8ead-1dbd1aa495ef",
+       "source_module": "hk2026-generator-dev",
+       "received_at": "2026-12-14T18:13:03.630479Z",
+       "created_at": "2026-12-14T18:13:02Z",
+       "storage_nodes": [
+        "n1",
+        "n2",
+        "n3"
+       ],
+       "chain_valid": true,
+       "signature_valid": true,
+       "integrity_status": "valid",
+       "seq": 40,
+       "custody_hash": "1b1a28253a869b56a6f5530dde16db2765557df533ecbab720dc77e8e8bed69f"
+      }
+     },
+     {
+      "log": {
+       "log_id": "2b96011d-85f1-4b83-a25d-73f6bd69dcd6",
+       "batch_id": "b807a67d-2da1-412f-a129-98d8b5d65355",
+       "leaf_index": 23,
+       "content": "{\"timestamp\": \"2026-12-14T18:13:08Z\", \"source_type\": \"http\", \"source_node\": \"node-01\", \"event_type\": \"normal\", \"action\": \"read_profile\", \"status\": 201, \"src_ip_pseudo\": \"17dba425aafd2103\", \"dst_ip_pseudo\": \"b77d718afebc45d9\", \"subject_pseudo\": \"be39c697bc04f376\", \"actor_pseudo\": \"e6c7eadff4ea8aeb\", \"text\": \"Op\u00e9ration locale termin\u00e9e\"}",
+       "decrypted": false
+      },
+      "merkle_proof": {
+       "leaf_hash": "ec33ab721d93e1372eb0835871aa4075217bd70c734ceb54aaec7ae1bb39a431",
+       "siblings": [
+        {
+         "position": "left",
+         "hash": "60e9968ba168352cfaffb15460d6affab9b3fb81704b69c3b12c7a6632bb448c"
+        },
+        {
+         "position": "left",
+         "hash": "38ebba4ac6ec6e7209ab9e276e0b32fadf99a402bb64e33d742c140f38c1f235"
+        },
+        {
+         "position": "left",
+         "hash": "a041cfd4785a1ea7ba858a9bfd2909a7c885d94bd7223a669f9992335186ad10"
+        },
+        {
+         "position": "right",
+         "hash": "73e2e18b3729fccd94ab2d66a68490f07f832794d40eccb21d4837c8f4097530"
+        },
+        {
+         "position": "left",
+         "hash": "a865915a0d62fc65bc64230296e5191432bc8ba019b62cc149945bfe74657c49"
+        },
+        {
+         "position": "right",
+         "hash": "8d38036f5aec089387c4bd35f73e9b27308fc55a5296b3f5e5393c63f2a09e39"
+        }
+       ],
+       "root": "c39dd57f4b2b4015624ed44b325fedab65cc5b42680e501916a82786c1e4303c",
+       "valid": true
+      },
+      "custody": {
+       "batch_id": "b807a67d-2da1-412f-a129-98d8b5d65355",
+       "source_module": "hk2026-generator-dev",
+       "received_at": "2026-12-14T18:13:03.616309Z",
+       "created_at": "2026-12-14T18:13:02Z",
+       "storage_nodes": [
+        "n1",
+        "n2",
+        "n3"
+       ],
+       "chain_valid": true,
+       "signature_valid": true,
+       "integrity_status": "valid",
+       "seq": 38,
+       "custody_hash": "a5fb58604113fe8d91454cd5ff832749453bf427312f8b8614ca16a21b2dae28"
+      }
+     },
+     {
+      "log": {
+       "log_id": "7487a2fc-79c7-4ca0-8192-6aaa7802a780",
+       "batch_id": "f6bbba83-a4e8-46d2-beb3-72eae7a09c35",
+       "leaf_index": 18,
+       "content": "{\"timestamp\": \"2026-12-14T18:13:07Z\", \"source_type\": \"ssh\", \"source_node\": \"node-05\", \"event_type\": \"brute_force\", \"action\": \"login_failed\", \"status\": 401, \"src_ip_pseudo\": \"17dba425aafd2103\", \"dst_ip_pseudo\": \"60e44b516648a870\", \"subject_pseudo\": \"2e535536ee08a502\", \"actor_pseudo\": \"998291d297d5f2c2\", \"text\": \"\u00c9chec d\u2019authentification r\u00e9p\u00e9t\u00e9\"}",
+       "decrypted": false
+      },
+      "merkle_proof": {
+       "leaf_hash": "4be901cf6b79a34845e90d044b22d6f2389a9bc55ac3e45244af224e04a5211a",
+       "siblings": [
+        {
+         "position": "right",
+         "hash": "d03f09a2c637e5a9c4b4e700f9e291278846c749e00dab9fe818ba8aceeb6f21"
+        },
+        {
+         "position": "left",
+         "hash": "eb1aafc7d58d1734c6a10b0ce3e035c796e8f58f56be1739814846e7274cead7"
+        },
+        {
+         "position": "right",
+         "hash": "0f5cfe0e32269da392f2646d05db94e139bbcd191a0ec34f1a4a2459c32448a6"
+        },
+        {
+         "position": "right",
+         "hash": "f57e36b7e05710ebe22ca86757c2377cf0722c311c84dc64ccab980fae9b8a1b"
+        },
+        {
+         "position": "left",
+         "hash": "c04c86ce8dc25a8f293bd8ab797d1e4184093b81a7fda9ace2a4dedf658d3bcc"
+        },
+        {
+         "position": "right",
+         "hash": "e2c572756509fe9361504e951c78a8025723e6bcdfa88d71759bfb63831ffe93"
+        }
+       ],
+       "root": "6cbd407e1cd5f258e03e6f576901b34421e4005bf05e915f4af46753324330ec",
+       "valid": true
+      },
+      "custody": {
+       "batch_id": "f6bbba83-a4e8-46d2-beb3-72eae7a09c35",
+       "source_module": "hk2026-generator-dev",
+       "received_at": "2026-12-14T18:13:03.583005Z",
+       "created_at": "2026-12-14T18:13:02Z",
+       "storage_nodes": [
+        "n1",
+        "n2",
+        "n3"
+       ],
+       "chain_valid": true,
+       "signature_valid": true,
+       "integrity_status": "valid",
+       "seq": 36,
+       "custody_hash": "b7fd02082bf93744d7418377d22f9b09b7440c8d15c2c45ba79f33b462179cf8"
+      }
+     },
+     {
+      "log": {
+       "log_id": "110d25ec-8839-4efc-87a2-e367292525a8",
+       "batch_id": "9af47429-baf0-4ef4-b882-d26e8b9143ba",
+       "leaf_index": 33,
+       "content": "{\"timestamp\": \"2026-12-14T18:13:11Z\", \"source_type\": \"ssh\", \"source_node\": \"node-01\", \"event_type\": \"brute_force\", \"action\": \"login_failed\", \"status\": 401, \"src_ip_pseudo\": \"17dba425aafd2103\", \"dst_ip_pseudo\": \"19bb82f663f4d74d\", \"subject_pseudo\": \"c0110196bf101e47\", \"actor_pseudo\": \"d4617bc5fa7097f2\", \"text\": \"\u00c9chec d\u2019authentification r\u00e9p\u00e9t\u00e9\"}",
+       "decrypted": false
+      },
+      "merkle_proof": {
+       "leaf_hash": "8590375a11d776850bc38a43b5130febcf1ebd014b23623a7db9d8da62685571",
+       "siblings": [
+        {
+         "position": "left",
+         "hash": "d3226bcfd4bba2c64738ff0d1f2fbb02506d1cd3b5a58d023ebb5910fb4c0c7e"
+        },
+        {
+         "position": "right",
+         "hash": "3fd1e5f95ff5ac63512fb75f56cb431048d6e64cb4c906411ad86f4ca60a6c11"
+        },
+        {
+         "position": "right",
+         "hash": "6797de191027792a6bc27beaf6883eff5468e0fd3f2aab23076887aded282bb9"
+        },
+        {
+         "position": "right",
+         "hash": "9bfde9d74c018254a862b6655aa29ff2cee70b186dde4a8dd213be07188fd950"
+        },
+        {
+         "position": "right",
+         "hash": "902d888b8521d09c83ab0205ed37796563f3967e40cf48c339a11ed0d48b0a16"
+        },
+        {
+         "position": "left",
+         "hash": "fc64fad5f75a1479f3175fead3c4fe802dd2698b483ab6d20f843704f9d205b8"
+        }
+       ],
+       "root": "311a665638a673586c26b8de4c4a09fbc9c48feabeac3c4bdecb7bed943c5df2",
+       "valid": true
+      },
+      "custody": {
+       "batch_id": "9af47429-baf0-4ef4-b882-d26e8b9143ba",
+       "source_module": "hk2026-generator-dev",
+       "received_at": "2026-12-14T18:13:03.526077Z",
+       "created_at": "2026-12-14T18:13:02Z",
+       "storage_nodes": [
+        "n1",
+        "n2",
+        "n3"
+       ],
+       "chain_valid": true,
+       "signature_valid": true,
+       "integrity_status": "valid",
+       "seq": 32,
+       "custody_hash": "833bb2401d2aba26f06839e2e7212d49b396b83eecd847feff9c14ecb0ea2c36"
+      }
+     },
+     {
+      "log": {
+       "log_id": "b7770d6a-b6cc-448f-a521-b8e540a36111",
+       "batch_id": "87236143-dde0-4598-8664-855109c2366d",
+       "leaf_index": 2,
+       "content": "{\"timestamp\": \"2026-12-14T18:13:03Z\", \"source_type\": \"db\", \"source_node\": \"node-02\", \"event_type\": \"sqli\", \"action\": \"SELECT rejected\", \"status\": 403, \"src_ip_pseudo\": \"17dba425aafd2103\", \"dst_ip_pseudo\": \"e93a9c7cdeca986e\", \"subject_pseudo\": \"1a131e38223673c8\", \"actor_pseudo\": \"67aa0936c7134140\", \"text\": \"Motif SQL suspect d\u00e9tect\u00e9: UNION SELECT\"}",
+       "decrypted": false
+      },
+      "merkle_proof": {
+       "leaf_hash": "6c736af3252fbd2c81b443e5c925cc6781f0be3c20fa5dedc59937514dc70f79",
+       "siblings": [
+        {
+         "position": "right",
+         "hash": "d12cfd50f841fbf1c43ed90837ff4c7bd53a5ab885bb39792163591494dad9d6"
+        },
+        {
+         "position": "left",
+         "hash": "d950de07d0979016cd7de05ee745601593da3d7fb5d859c92039bc1e3ea78c66"
+        },
+        {
+         "position": "right",
+         "hash": "9faa10af46780a75c990fab33797dc83a1e8b622d302e82e70331e9097f1d32e"
+        },
+        {
+         "position": "right",
+         "hash": "dc06e4b5c883f9832deabfd9f5b21bf8833d7631789622a634e32a5511451875"
+        },
+        {
+         "position": "right",
+         "hash": "b00f88101527e537829150fc84a25ad75836cb921cce560f3c377bc1b868db1e"
+        },
+        {
+         "position": "right",
+         "hash": "b48569a752a29f18a5672fc3e9b16d6ecce2bafc328db2e1472edbf8ac55f2b2"
+        }
+       ],
+       "root": "15131d904e37084e6efefab707c2145e39ac4c45b5a1763cb56bd0fd38ae7f31",
+       "valid": true
+      },
+      "custody": {
+       "batch_id": "87236143-dde0-4598-8664-855109c2366d",
+       "source_module": "hk2026-generator-dev",
+       "received_at": "2026-12-14T18:13:03.341274Z",
+       "created_at": "2026-12-14T18:13:02Z",
+       "storage_nodes": [
+        "n1",
+        "n2",
+        "n3"
+       ],
+       "chain_valid": true,
+       "signature_valid": true,
+       "integrity_status": "valid",
+       "seq": 19,
+       "custody_hash": "6704bca1eac497edfef24c6d0863e9adca42fd5c3329cc874bf32abc78173d34"
+      }
+     },
+     {
+      "log": {
+       "log_id": "c0c1af51-f9a9-4c8e-b8f7-17533aca2b0b",
+       "batch_id": "92ba84da-e5c5-4808-95be-38b889b4d63e",
+       "leaf_index": 6,
+       "content": "{\"timestamp\": \"2026-12-14T18:13:04Z\", \"source_type\": \"ssh\", \"source_node\": \"node-03\", \"event_type\": \"normal\", \"action\": \"read_profile\", \"status\": 200, \"src_ip_pseudo\": \"17dba425aafd2103\", \"dst_ip_pseudo\": \"a8abcf16bf45aaca\", \"subject_pseudo\": \"a0a8c20b506b7ccf\", \"actor_pseudo\": \"8965c4431d124fab\", \"text\": \"Op\u00e9ration locale termin\u00e9e\"}",
+       "decrypted": false
+      },
+      "merkle_proof": {
+       "leaf_hash": "97db14e8db5e69742b6817a2a457d6f7adec5801f1dba4693cfb19d24da05acc",
+       "siblings": [
+        {
+         "position": "right",
+         "hash": "7045a929d1614735aa3716fa382a18ac451d7546004172158dcd73e8d8302778"
+        },
+        {
+         "position": "left",
+         "hash": "3ea695ea04bc56ab1837a50d4ec212cfe197fe5700a9b1e5c03e9ab1021049ba"
+        },
+        {
+         "position": "left",
+         "hash": "99bb5ddc30acdc9f02e300466009b3ed2e7cac3656ea2694f312b3951622178f"
+        },
+        {
+         "position": "right",
+         "hash": "10589fda7d6c9aa6ba77853ec0c9081709ac5a989bede333626d5c9e8c8991a1"
+        },
+        {
+         "position": "right",
+         "hash": "cad7d59b34b018ee7c0ec646a73a7978a6eb55fed5f1122e4d5c6d05f8058ab4"
+        },
+        {
+         "position": "right",
+         "hash": "40a0e0ec87af43a269c9232eaa1efc30279e3d817593f5f567539757373ae541"
+        }
+       ],
+       "root": "34ee701d04abf1e27bdb5bed4f6d1b6fdebae60283b021d7206942d50c5f7c6c",
+       "valid": true
+      },
+      "custody": {
+       "batch_id": "92ba84da-e5c5-4808-95be-38b889b4d63e",
+       "source_module": "hk2026-generator-dev",
+       "received_at": "2026-12-14T18:13:03.325314Z",
+       "created_at": "2026-12-14T18:13:02Z",
+       "storage_nodes": [
+        "n1",
+        "n2",
+        "n3"
+       ],
+       "chain_valid": true,
+       "signature_valid": true,
+       "integrity_status": "valid",
+       "seq": 18,
+       "custody_hash": "ae226d5c99fa018901cbcf47f24290d6381449e6e3c7288f31eacc0c6c066247"
+      }
+     },
+     {
+      "log": {
+       "log_id": "302dc764-d562-4846-a03a-158dc4b8e11c",
+       "batch_id": "eb6f8c50-3e44-4371-9fda-738e96c808ef",
+       "leaf_index": 3,
+       "content": "{\"timestamp\": \"2026-12-14T18:13:03Z\", \"source_type\": \"http\", \"source_node\": \"node-03\", \"event_type\": \"normal\", \"action\": \"update_record\", \"status\": 204, \"src_ip_pseudo\": \"17dba425aafd2103\", \"dst_ip_pseudo\": \"c1ac8d26c254b105\", \"subject_pseudo\": \"d5b220260939ef52\", \"actor_pseudo\": \"f8807b693379780d\", \"text\": \"Op\u00e9ration locale termin\u00e9e\"}",
+       "decrypted": false
+      },
+      "merkle_proof": {
+       "leaf_hash": "f54705eb3a473d4bd8ac6f9ab5558c4b0cf3029b9b8a273a648a730f4147086a",
+       "siblings": [
+        {
+         "position": "left",
+         "hash": "d242068b3e35df7350a80f9902c813aaeec844ca00802e2af0f6723d74a1a18c"
+        },
+        {
+         "position": "left",
+         "hash": "9812e9eb7687ff9abcefcc89e07cda40cee48f514eef372a4fb14cf31cc20018"
+        },
+        {
+         "position": "right",
+         "hash": "6122503b56244b0299a30406fe8d187f8e6d58fa512790009c19eeb448f191ca"
+        },
+        {
+         "position": "right",
+         "hash": "71545b3bedd9ef7b8ac69137e5ad37b250eb76500c840800cffc1f38c797501c"
+        },
+        {
+         "position": "right",
+         "hash": "18f0d733d7036bb504d7eb29607220cad699b816acae94f7307c11a007b4a3e6"
+        },
+        {
+         "position": "right",
+         "hash": "d6e013924a546b3b4fd5c4341469fb744b4aae6186749afa269c41a395d615bb"
+        }
+       ],
+       "root": "363bcd7c3bdc6d5fe5ca8a71a3cc335baf082628780529c7711fd0af1794cdcf",
+       "valid": true
+      },
+      "custody": {
+       "batch_id": "eb6f8c50-3e44-4371-9fda-738e96c808ef",
+       "source_module": "hk2026-generator-dev",
+       "received_at": "2026-12-14T18:13:03.288474Z",
+       "created_at": "2026-12-14T18:13:02Z",
+       "storage_nodes": [
+        "n1",
+        "n2",
+        "n3"
+       ],
+       "chain_valid": true,
+       "signature_valid": true,
+       "integrity_status": "valid",
+       "seq": 16,
+       "custody_hash": "a271333c61d13d62cdcbfba8435b229c8c02cea54b6febaaf15ab46c6d888448"
+      }
+     },
+     {
+      "log": {
+       "log_id": "f8db68c8-9b42-4ae5-a7b0-859969d6adab",
+       "batch_id": "d719e1e8-71f7-40df-ad71-e60e07110ca3",
+       "leaf_index": 19,
+       "content": "{\"timestamp\": \"2026-12-14T18:13:07Z\", \"source_type\": \"db\", \"source_node\": \"node-03\", \"event_type\": \"sqli\", \"action\": \"SELECT rejected\", \"status\": 403, \"src_ip_pseudo\": \"17dba425aafd2103\", \"dst_ip_pseudo\": \"3ae5c0b829ba8942\", \"subject_pseudo\": \"2b0994aced306509\", \"actor_pseudo\": \"c0405cd6f9e7a512\", \"text\": \"Motif SQL suspect d\u00e9tect\u00e9: UNION SELECT\"}",
+       "decrypted": false
+      },
+      "merkle_proof": {
+       "leaf_hash": "e256d860603e3e778b69b4e0ca485c95dffe1b5f99c2534ce6463a4eb81f4a2d",
+       "siblings": [
+        {
+         "position": "left",
+         "hash": "efbf81d62cc3eca947c1e717ecbb2b68aed3e84539780d0dcbb03267c5edea13"
+        },
+        {
+         "position": "left",
+         "hash": "ab94a8dd7a50ffac515bb38f0824c09fe2c4e47f6253803dc68c4c4f12a96a7a"
+        },
+        {
+         "position": "right",
+         "hash": "aa46c236a39a50013a35eea01424bd4ea4747819c0320a41334a162825e532e0"
+        },
+        {
+         "position": "right",
+         "hash": "f67af06caacba2e7966ecae35aca738fe69dad1df7a21665a915986dca92823c"
+        },
+        {
+         "position": "left",
+         "hash": "3ac0688d0aedefa8baaaa4830bd4dc60209f4077040e43bef027ee6be10f8c08"
+        },
+        {
+         "position": "right",
+         "hash": "a04792d9aba179d93295a7b3b26d19f204be4bd505c0ae44fbebefa7450e25eb"
+        }
+       ],
+       "root": "2ff79489d0fa3ca8e00bcc291546635f417bb2e78966b9a2c453efbd60db6565",
+       "valid": true
+      },
+      "custody": {
+       "batch_id": "d719e1e8-71f7-40df-ad71-e60e07110ca3",
+       "source_module": "hk2026-generator-dev",
+       "received_at": "2026-12-14T18:13:03.224378Z",
+       "created_at": "2026-12-14T18:13:02Z",
+       "storage_nodes": [
+        "n1",
+        "n2",
+        "n3"
+       ],
+       "chain_valid": true,
+       "signature_valid": true,
+       "integrity_status": "valid",
+       "seq": 13,
+       "custody_hash": "2a25ec880a9b5d22596a1f7d3284278e13bba070b5c08bac30b450951e220926"
+      }
+     },
+     {
+      "log": {
+       "log_id": "357d66a9-f017-4519-944e-a7ccc9ee5685",
+       "batch_id": "0d10b74b-eeb7-4463-9a1a-6ad21a964bb0",
+       "leaf_index": 51,
+       "content": "{\"timestamp\": \"2026-12-14T18:13:14Z\", \"source_type\": \"http\", \"source_node\": \"node-06\", \"event_type\": \"ddos\", \"action\": \"GET /api/search\", \"status\": 429, \"src_ip_pseudo\": \"17dba425aafd2103\", \"dst_ip_pseudo\": \"da25d7f268253f9f\", \"subject_pseudo\": \"83d4dbb8c4b0f628\", \"actor_pseudo\": \"9c0e5e5f3cefcfb0\", \"text\": \"Rafale de requ\u00eates anormale\"}",
+       "decrypted": false
+      },
+      "merkle_proof": {
+       "leaf_hash": "b8d294914a52e09b7351f64aff0acf7ebb34c362b6934c2241feac5569cbff0c",
+       "siblings": [
+        {
+         "position": "left",
+         "hash": "d05f34e85ff7af01ec2e42ed5436d4177ddf7591ec7411c01b3ecc1f8aebc484"
+        },
+        {
+         "position": "left",
+         "hash": "cecc6d118937d3af61e8982f418c1af305fd85045e215370264cd04cac133dc4"
+        },
+        {
+         "position": "right",
+         "hash": "9a72c687a825c1f8b1b98bc7f45507e9492aa1bfa21716507d78ad6c96c27f45"
+        },
+        {
+         "position": "right",
+         "hash": "e74660534d8572d0031ccaf23ef1e955ff2a73129889e8b76491fd4562713eb7"
+        },
+        {
+         "position": "left",
+         "hash": "9274ee9486ec6e468e7bc013e78af3a4d4f0e4efc18981678dea30ae9fd98941"
+        },
+        {
+         "position": "left",
+         "hash": "b21f5649a63a441cbdd3acc49c529c4ab503debaea56fb80857e78f5075a95f4"
+        },
+        {
+         "position": "right",
+         "hash": "88f9d673ace4590b2f4dbff8aa01853592d031e476c3c8f984e8eccdc4c52a6a"
+        }
+       ],
+       "root": "3256697b9a261f241708f5d6d2cd814e91c11d31aa5d32e0b7127d5f240e83bf",
+       "valid": true
+      },
+      "custody": {
+       "batch_id": "0d10b74b-eeb7-4463-9a1a-6ad21a964bb0",
+       "source_module": "hk2026-generator-dev",
+       "received_at": "2026-12-14T18:13:02.079630Z",
+       "created_at": "2026-12-14T18:13:02Z",
+       "storage_nodes": [
+        "n1",
+        "n2",
+        "n3"
+       ],
+       "chain_valid": true,
+       "signature_valid": true,
+       "integrity_status": "valid",
+       "seq": 4,
+       "custody_hash": "c18f078753a793628d46417785cc5162052e5a6c540bf911b8800eaa3aca0d54"
+      }
+     },
+     {
+      "log": {
+       "log_id": "1d8e8fa9-23af-46bf-9203-b59cfafcf3ad",
+       "batch_id": "06dc64e5-153c-46ce-93b1-e056ac89748f",
+       "leaf_index": 3,
+       "content": "{\"timestamp\": \"2026-12-14T18:13:02Z\", \"source_type\": \"ssh\", \"source_node\": \"node-06\", \"event_type\": \"normal\", \"action\": \"update_record\", \"status\": 200, \"src_ip_pseudo\": \"17dba425aafd2103\", \"dst_ip_pseudo\": \"82c2d202f6d1f3b7\", \"subject_pseudo\": \"fb619c872638770d\", \"actor_pseudo\": \"e6c7eadff4ea8aeb\", \"text\": \"Op\u00e9ration locale termin\u00e9e\"}",
+       "decrypted": false
+      },
+      "merkle_proof": {
+       "leaf_hash": "99fc01401bc7dad5b61eeae4c3b83e85c0641211cf5c4157972659250197278e",
+       "siblings": [
+        {
+         "position": "left",
+         "hash": "78a97bdc9a5be4239319a3b8ed469d89591d24e61585f770f45395d9dc650473"
+        },
+        {
+         "position": "left",
+         "hash": "bfd2a39c5cdd55d206a0196121f0feb3499b7a7ea3b994e18076bec093e5ae6c"
+        },
+        {
+         "position": "right",
+         "hash": "90e64e8894bd2a7a0829332585c35926d3228e9ffa62b0e788b4e1099aafcd65"
+        },
+        {
+         "position": "right",
+         "hash": "e4af221989e24b6e9e0d19faccf30d929c7e88a5c4f756c7ce5a83113a90506f"
+        },
+        {
+         "position": "right",
+         "hash": "e188107663db3bf32f16655490d53fffafc96d073b8c68bd82d293c998de2453"
+        },
+        {
+         "position": "right",
+         "hash": "ee545d6f9de31590c81847bc432f967656f36d746784c86201ee3ef6426845fa"
+        },
+        {
+         "position": "right",
+         "hash": "ade0f3efdc1aca4df68f1acb0951111a5b63e1fc98d1c0c87a369c624d121ded"
+        }
+       ],
+       "root": "afe59a336c73090d600304e72cd82ec7addafb586f109640cbee344077785329",
+       "valid": true
+      },
+      "custody": {
+       "batch_id": "06dc64e5-153c-46ce-93b1-e056ac89748f",
+       "source_module": "hk2026-generator-dev",
+       "received_at": "2026-12-14T18:13:01.790496Z",
+       "created_at": "2026-12-14T18:13:01Z",
+       "storage_nodes": [
+        "n1",
+        "n2",
+        "n3"
+       ],
+       "chain_valid": true,
+       "signature_valid": true,
+       "integrity_status": "valid",
+       "seq": 1,
+       "custody_hash": "230e27b926c6714d4dbf03b4e389b5e3899f6242b529aa2661a57545572ec536"
+      }
+     }
+    ],
+    "log": {
+     "log_id": "8ab09f28-ab53-4080-b393-49d4a11d3bd1",
+     "batch_id": "ff4dec53-b75c-446e-b3e9-fbec6a984f6c",
+     "leaf_index": 25,
+     "content": "{\"timestamp\": \"2026-12-14T18:13:09Z\", \"source_type\": \"ssh\", \"source_node\": \"node-02\", \"event_type\": \"normal\", \"action\": \"update_record\", \"status\": 200, \"src_ip_pseudo\": \"17dba425aafd2103\", \"dst_ip_pseudo\": \"9a832cf4f197cbb8\", \"subject_pseudo\": \"c0110196bf101e47\", \"actor_pseudo\": \"f8807b693379780d\", \"text\": \"Op\u00e9ration locale termin\u00e9e\"}",
+     "decrypted": false
+    },
+    "merkle_proof": {
+     "leaf_hash": "0782888b80858c707c86d62dc5e8b1e4a03fe01478976d6933d545d784cf0f34",
+     "siblings": [
+      {
+       "position": "left",
+       "hash": "41c271840d7bb727bbc0a08e4a6b3bbb22393f01b6c526520f3da4a7b4b21b99"
+      },
+      {
+       "position": "right",
+       "hash": "6bdb75542d7c929e4a88eac2d79f27cea97ae2da1552b022fda7a788ec89e078"
+      },
+      {
+       "position": "right",
+       "hash": "1d3f8a8493f6ee3400479cf7808df2d7fc7370c10cf9f2cd85b0ba48bf534033"
+      },
+      {
+       "position": "left",
+       "hash": "5fe0228534f2897f42448590b202acbdab905f363da0a449b586659f1d85edd4"
+      },
+      {
+       "position": "left",
+       "hash": "a97c7d4840ecc1618e64e301ea257b8878eadeada58a6724a2fc6b24a7146706"
+      },
+      {
+       "position": "right",
+       "hash": "b979fe325af46a2f082db0efd3c4ed50aad7c6859464c35a8ffd17ebebd18c39"
+      }
+     ],
+     "root": "b01fa9e5a6d0c140489e655e84db91cf7f22592bb5a92b3bab294510bbf10b7b",
+     "valid": true
+    },
+    "custody": {
+     "batch_id": "ff4dec53-b75c-446e-b3e9-fbec6a984f6c",
+     "source_module": "hk2026-generator-dev",
+     "received_at": "2026-12-14T18:13:04.396939Z",
+     "created_at": "2026-12-14T18:13:03Z",
+     "storage_nodes": [
+      "n1",
+      "n2",
+      "n3"
+     ],
+     "chain_valid": true,
+     "signature_valid": true,
+     "integrity_status": "valid",
+     "seq": 102,
+     "custody_hash": "ba24c49064702c590d3414c22cfd5bd4b450d25dd6dc9d3a7ce9977f3185de00"
+    }
+   }
+  },
+  {
+   "check": "erase without token refused",
+   "ok": true,
+   "detail": {
+    "status": "denied",
+    "reason": "role",
+    "detail": "Bearer jury token and both approvals are required"
+   }
+  },
+  {
+   "check": "erase with token but no approvals refused (403)",
+   "ok": true,
+   "detail": {
+    "status": "denied",
+    "reason": "approval",
+    "detail": "Bearer jury token and both approvals are required"
+   }
+  },
+  {
+   "check": "erase with token and both approvals succeeds",
+   "ok": true,
+   "detail": {
+    "status": "erased",
+    "subject_pseudo": "a762716f98fcda01",
+    "destroyed_at": "2026-12-14T18:13:16.229775Z",
+    "key_ref": "8a79625a7b3a40f32279fd660a34105d",
+    "hot_rows_scrubbed": 52,
+    "proof": {
+     "audit_seq": 16,
+     "audit_hash": "25a4d84c008db396f990744606e3ba748bbcfac6b0a5bf0544ca3db90fd18f53"
+    }
+   }
+  },
+  {
+   "check": "privacy status shows the erasure and its proof",
+   "ok": true,
+   "detail": {
+    "subject_pseudo": "a762716f98fcda01",
+    "erased": true,
+    "destroyed_at": "2026-12-14T18:13:16.229775Z",
+    "key_ref": "8a79625a7b3a40f32279fd660a34105d",
+    "proof": {
+     "audit_seq": 16,
+     "audit_hash": "25a4d84c008db396f990744606e3ba748bbcfac6b0a5bf0544ca3db90fd18f53"
+    }
+   }
+  },
+  {
+   "check": "after erasure the subject's data can no longer be decrypted",
+   "ok": true,
+   "detail": {
+    "query": "2fe5272a-5df3-44e4-8b6c-a92d0c5c1405",
+    "total": 1,
+    "page": 1,
+    "page_size": 100,
+    "decrypted": true,
+    "results": [
+     {
+      "log": {
+       "log_id": "2fe5272a-5df3-44e4-8b6c-a92d0c5c1405",
+       "batch_id": "e38c3c4e-6cd9-46c9-b25f-23d3cd9d71b8",
+       "leaf_index": 0,
+       "content": "{\"erased\": true}",
+       "decrypted": false
+      },
+      "merkle_proof": {
+       "leaf_hash": "ef3f7ce4d6e3f23d2eafc96166ed871b034c62783c8bf39152b3c587198d8926",
+       "siblings": [
+        {
+         "position": "right",
+         "hash": "708e1a44970a2f9df5f6eb0a338b9bbb78639fffefbf1529683646114e1ba3df"
+        },
+        {
+         "position": "right",
+         "hash": "848bb5806898a93f26313442c7bfd37a8cf8c1f246aefcea2bd37eedd7c76f08"
+        },
+        {
+         "position": "right",
+         "hash": "3e4bf8363bf237349c0f78b7ca82246d70230f0a50ed87865b6693e0d52773e3"
+        },
+        {
+         "position": "right",
+         "hash": "419922cce7a4028ca78c098f56f7c026b3cbdbb1771e503fab5e5c9766dbbadc"
+        },
+        {
+         "position": "right",
+         "hash": "9799fa993660bd9957e3d131edf99b25b285cdeec689cc4b96eca06527cd0550"
+        },
+        {
+         "position": "right",
+         "hash": "7e3865ef39baea1af4e8a88832a194c7e2ef660568d88f669323fcee3f05d475"
+        },
+        {
+         "position": "right",
+         "hash": "f64b62b9ff4f2c705ff069efc9e4917c8245d2a125a8287659407d29479d216e"
+        }
+       ],
+       "root": "df8fcdd38b432c634f9aed872f0f01b7588a4cb65e36bb80bf65d14bce697aad",
+       "valid": true
+      },
+      "custody": {
+       "batch_id": "e38c3c4e-6cd9-46c9-b25f-23d3cd9d71b8",
+       "source_module": "hk2026-generator-dev",
+       "received_at": "2026-12-14T18:13:02.018795Z",
+       "created_at": "2026-12-14T18:13:01Z",
+       "storage_nodes": [
+        "n1",
+        "n2",
+        "n3"
+       ],
+       "chain_valid": true,
+       "signature_valid": true,
+       "integrity_status": "erased",
+       "seq": 2,
+       "custody_hash": "955f6e8267c2d095f93d199c2b0a20a069a1b8e93ed9beae19a492061bc02671"
+      }
+     }
+    ],
+    "log": {
+     "log_id": "2fe5272a-5df3-44e4-8b6c-a92d0c5c1405",
+     "batch_id": "e38c3c4e-6cd9-46c9-b25f-23d3cd9d71b8",
+     "leaf_index": 0,
+     "content": "{\"erased\": true}",
+     "decrypted": false
+    },
+    "merkle_proof": {
+     "leaf_hash": "ef3f7ce4d6e3f23d2eafc96166ed871b034c62783c8bf39152b3c587198d8926",
+     "siblings": [
+      {
+       "position": "right",
+       "hash": "708e1a44970a2f9df5f6eb0a338b9bbb78639fffefbf1529683646114e1ba3df"
+      },
+      {
+       "position": "right",
+       "hash": "848bb5806898a93f26313442c7bfd37a8cf8c1f246aefcea2bd37eedd7c76f08"
+      },
+      {
+       "position": "right",
+       "hash": "3e4bf8363bf237349c0f78b7ca82246d70230f0a50ed87865b6693e0d52773e3"
+      },
+      {
+       "position": "right",
+       "hash": "419922cce7a4028ca78c098f56f7c026b3cbdbb1771e503fab5e5c9766dbbadc"
+      },
+      {
+       "position": "right",
+       "hash": "9799fa993660bd9957e3d131edf99b25b285cdeec689cc4b96eca06527cd0550"
+      },
+      {
+       "position": "right",
+       "hash": "7e3865ef39baea1af4e8a88832a194c7e2ef660568d88f669323fcee3f05d475"
+      },
+      {
+       "position": "right",
+       "hash": "f64b62b9ff4f2c705ff069efc9e4917c8245d2a125a8287659407d29479d216e"
+      }
+     ],
+     "root": "df8fcdd38b432c634f9aed872f0f01b7588a4cb65e36bb80bf65d14bce697aad",
+     "valid": true
+    },
+    "custody": {
+     "batch_id": "e38c3c4e-6cd9-46c9-b25f-23d3cd9d71b8",
+     "source_module": "hk2026-generator-dev",
+     "received_at": "2026-12-14T18:13:02.018795Z",
+     "created_at": "2026-12-14T18:13:01Z",
+     "storage_nodes": [
+      "n1",
+      "n2",
+      "n3"
+     ],
+     "chain_valid": true,
+     "signature_valid": true,
+     "integrity_status": "erased",
+     "seq": 2,
+     "custody_hash": "955f6e8267c2d095f93d199c2b0a20a069a1b8e93ed9beae19a492061bc02671"
+    }
+   }
+  },
+  {
+   "check": "Merkle proof still valid after erasure",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the subject's data key is destroyed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "erasure proof points at a real audit line",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "new events for an erased subject keep no personal data",
+   "ok": true,
+   "detail": {
+    "code": 202,
+    "with_content": 0
+   }
+  },
+  {
+   "check": "hot base: no clear IP, subject, actor or secret",
+   "ok": true,
+   "detail": [
+    [
+     0
+    ]
+   ]
+  },
+  {
+   "check": "audit log: no clear personal data or secret",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "n1: no clear IP, subject, actor or secret in 107 objects",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "n2: no clear IP, subject, actor or secret in 213 objects",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "n3: no clear IP, subject, actor or secret in 213 objects",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "POST /integrity/verify with the jury token runs a pass",
+   "ok": true,
+   "detail": {
+    "status": "done",
+    "report": {
+     "reason": "manual",
+     "listed": 107,
+     "reread": 26,
+     "corrupt": 0,
+     "repaired": 0,
+     "requeued": 0,
+     "duration_seconds": 0.047,
+     "finished_at": "2026-12-14T18:13:18.838550Z"
+    },
+    "timestamp": "2026-12-14T18:13:18.838622Z",
+    "interval_seconds": 10.0,
+    "last_verification_at": "2026-12-14T18:13:18.838542Z",
+    "last_verification_age_seconds": 0.0,
+    "last_pass": {
+     "reason": "manual",
+     "listed": 107,
+     "reread": 26,
+     "corrupt": 0,
+     "repaired": 0,
+     "requeued": 0,
+     "duration_seconds": 0.047,
+     "finished_at": "2026-12-14T18:13:18.838550Z"
+    },
+    "objects_verified_total": 106,
+    "chain_valid": {
+     "custody": true,
+     "audit": true
+    }
+   }
+  },
+  {
+   "check": "integrity status: custody and audit chains valid",
+   "ok": true,
+   "detail": {
+    "timestamp": "2026-12-14T18:13:18.840649Z",
+    "interval_seconds": 10.0,
+    "last_verification_at": "2026-12-14T18:13:18.838542Z",
+    "last_verification_age_seconds": 0.002,
+    "last_pass": {
+     "reason": "manual",
+     "listed": 107,
+     "reread": 26,
+     "corrupt": 0,
+     "repaired": 0,
+     "requeued": 0,
+     "duration_seconds": 0.047,
+     "finished_at": "2026-12-14T18:13:18.838550Z"
+    },
+    "objects_verified_total": 106,
+    "chain_valid": {
+     "custody": true,
+     "audit": true
+    },
+    "incidents": {
+     "open": 0,
+     "restored": 1,
+     "failed": 0,
+     "recent": [
+      {
+       "id": 1,
+       "detected_at": "2026-12-14T18:13:15.943266Z",
+       "batch_id": "e38c3c4e-6cd9-46c9-b25f-23d3cd9d71b8",
+       "node": "n1",
+       "object_key": "batches/e38c3c4e-6cd9-46c9-b25f-23d3cd9d71b8.json",
+       "expected_sha256": "04269843c12676ced66b0b4ba87513b865f399400322c7234e961310995d242c",
+       "found_sha256": "f3a6e3c680e3734f97a49f3cce4dcdac095b6f8b7fd9d2f50ad782779375e029",
+       "status": "restored",
+       "resolved_at": "2026-12-14T18:13:15.959821Z"
+      }
+     ]
+    },
+    "restorations": {
+     "n2_to_n1": 1
+    }
+   }
+  },
+  {
+   "check": "audit chain recomputes by hand",
+   "ok": true,
+   "detail": {
+    "rows": 18,
+    "stopped_at": null
+   }
+  },
+  {
+   "check": "GET /audit/access answers with entries",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "GET /audit/access without the investigator role refused",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

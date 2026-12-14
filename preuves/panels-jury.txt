@@ -1,0 +1,11 @@
+00-synthese.json             | CPU utilisé (sur 4 vCPU)                      | no data | sum(rate(container_cpu_usage_seconds_total{container_label_com_docker_compose_pr
+00-synthese.json             | Mémoire utilisée (sur 6 Gio)                  | no data | sum(container_memory_working_set_bytes{container_label_com_docker_compose_projec
+00-synthese.json             | CPU par service (vCPU)                        | no data | sum by (service) (rate(container_cpu_usage_seconds_total{container_label_com_doc
+00-synthese.json             | Mémoire par service                           | no data | sum by (service) (container_memory_working_set_bytes{container_label_com_docker_
+A-charge-normale.json        | CPU utilisé (sur 4 vCPU)                      | no data | sum(rate(container_cpu_usage_seconds_total{container_label_com_docker_compose_pr
+A-charge-normale.json        | CPU par service (vCPU)                        | no data | sum by (service) (rate(container_cpu_usage_seconds_total{container_label_com_doc
+A-charge-normale.json        | Mémoire par service                           | no data | sum by (service) (container_memory_working_set_bytes{container_label_com_docker_
+B-mur-ddos.json              | Redémarrages de conteneurs                    | no data | sum(changes(container_start_time_seconds{container_label_com_docker_compose_proj
+B-mur-ddos.json              | CPU de l'API et de la base (vCPU) — limites 1 | no data | sum by (service) (rate(container_cpu_usage_seconds_total{container_label_com_doc
+B-mur-ddos.json              | Réseau entrant de l'API                       | no data | sum(rate(container_network_receive_bytes_total{container_label_com_docker_compos
+117 targets, 10 without data

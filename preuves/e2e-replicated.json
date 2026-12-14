@@ -1,0 +1,25 @@
+{
+ "phase": "replicated",
+ "at": "2026-12-14T17:37:40.457672+00:00",
+ "passed": 3,
+ "failed": 0,
+ "checks": [
+  {
+   "check": "30 batches written on N1, N2 and N3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the three copies are identical and match the recorded SHA-256",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "catch-up time",
+   "ok": true,
+   "detail": {
+    "seconds": 0.1
+   }
+  }
+ ]
+}

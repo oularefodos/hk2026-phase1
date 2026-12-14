@@ -1,0 +1,6 @@
+# Archive zip décompressée dans un dossier neuf ; .env fourni à part (comme le jury)
+#12 DONE 2.4s
+build sans réseau (--network none): 6 s
+ Container hk2026-equipe-placeholder-postgres-exporter-1 Started 
+docker compose up -d --pull never -> /health=healthy après 9 s
+api running blackbox running cadvisor running cold-n2 running cold-n3 running grafana running hot running node-exporter running postgres-exporter running prometheus running warm-n1 running 
