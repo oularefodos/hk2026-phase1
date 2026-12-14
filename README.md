@@ -2,6 +2,26 @@
 
 > Le nom d'équipe `equipe-placeholder` est provisoire : il sera remplacé par le vrai nom avant la remise.
 
+## Démarrage rapide (poste de développement)
+
+```bash
+./start.sh                                  # cherche le kit à côté de ce dossier (../Phase 1 HK_2026/KIT)
+./start.sh "/chemin/vers/Phase 1 HK_2026/KIT"   # ou HK_KIT_DIR=... ./start.sh
+./start.sh --bundle /chemin/vers/bundle     # charge un bundle d'images déjà préparé
+```
+
+`start.sh` vérifie Docker (Compose v2) et Python, charge les images `hk2026/*` manquantes avec
+l'outil du kit (`bundle_tool.py load`, ou `prepare` puis `load` s'il n'y a pas de bundle : Internet
+nécessaire), crée `.env` depuis `.env.example` avec des secrets aléatoires s'il n'existe pas (jamais
+écrasé), puis lance les deux commandes ci-dessous et attend `/health`. En cas d'échec, il affiche les
+logs de l'API. Sous Windows, le lancer depuis WSL ou Git Bash. Il ne remplace pas les commandes
+du jury, qui restent celles ci-dessous.
+
+Docker Hub ne sert plus `minio/minio`, donc `bundle_tool.py prepare` échoue sur MinIO. Dans ce cas,
+`start.sh` télécharge les images manquantes par leur empreinte figée dans `images.lock.json` (MinIO
+aussi depuis `quay.io/minio/minio`, même empreinte). Si cela échoue aussi, il faut le bundle hors
+ligne des organisateurs : `./start.sh --bundle <dossier>`.
+
 ## Démarrer, arrêter, repartir de zéro
 
 ```bash

@@ -444,12 +444,20 @@ def test_chains():
 # --- phases ------------------------------------------------------------------------------------
 
 def save(phase: str) -> int:
-    os.makedirs("/tests/out", exist_ok=True)
     failed = [r for r in RESULTS if not r["ok"]]
-    with open(f"/tests/out/e2e-{phase}.json", "w", encoding="utf-8") as fh:
-        json.dump({"phase": phase, "at": datetime.now(timezone.utc).isoformat(), "passed": len(RESULTS) - len(failed),
-                   "failed": len(failed), "checks": RESULTS}, fh, indent=1, default=str)
     print(f"\n{len(RESULTS) - len(failed)} passed, {len(failed)} failed", flush=True)
+    report = {"phase": phase, "at": datetime.now(timezone.utc).isoformat(), "passed": len(RESULTS) - len(failed),
+              "failed": len(failed), "checks": RESULTS}
+    # tests/out peut manquer ou ne pas être inscriptible (clone neuf monté depuis un hôte Linux) :
+    # le résultat ci-dessus reste valable, le fichier part alors dans /tmp du conteneur.
+    for directory in ("/tests/out", "/tmp/e2e-out"):
+        try:
+            os.makedirs(directory, exist_ok=True)
+            with open(f"{directory}/e2e-{phase}.json", "w", encoding="utf-8") as fh:
+                json.dump(report, fh, indent=1, default=str)
+            break
+        except OSError as exc:
+            print(f"(could not write {directory}: {exc.strerror})", flush=True)
     return 1 if failed else 0
 
 
