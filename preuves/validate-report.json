@@ -1,8 +1,8 @@
 {
   "validator": "HK2026-PUBLIC-VALIDATOR/1.0.0",
-  "generated_at": "2026-12-14T18:10:58.272915+00:00",
+  "generated_at": "2026-12-14T19:32:19.080398+00:00",
   "mode": "submission",
-  "target": "HK2026_equipe-placeholder",
+  "target": "hk2026-phase1",
   "result": "PASS",
   "summary": {
     "passed": 11,
@@ -33,7 +33,7 @@
     {
       "name": "compose_five_unique_roles",
       "status": "PASS",
-      "detail": "{\"gateway\": [\"api\"], \"cold-n2\": [\"cold-n2\"], \"hot\": [\"hot\"], \"cold-n3\": [\"cold-n3\"], \"warm-n1\": [\"warm-n1\"]}"
+      "detail": "{\"cold-n3\": [\"cold-n3\"], \"cold-n2\": [\"cold-n2\"], \"hot\": [\"hot\"], \"gateway\": [\"api\"], \"warm-n1\": [\"warm-n1\"]}"
     },
     {
       "name": "compose_published_ports",

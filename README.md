@@ -1,6 +1,4 @@
-# Équipe equipe-placeholder — Chronique de confiance
-
-> Le nom d'équipe `equipe-placeholder` est provisoire : il sera remplacé par le vrai nom avant la remise.
+# Équipe strongly-connected-components — Chronique de confiance
 
 ## Démarrage rapide (poste de développement)
 
@@ -120,6 +118,24 @@ Services ajoutés : aucun (12 services du socle). Volume ajouté : `api-spool`.
 - Pour que le panneau D « Refus déclarés = refus enregistrés ? » trouve sa paire, Prometheus retire
   les étiquettes de cible des métriques `hk_db_rows_*` (voir `monitoring/prometheus/prometheus.yml`).
 - L'archive du kit reçue ne contient pas `SHA256SUMS.txt` : `verify-kit.py` échoue pour cette raison.
+- **L'archive produite par `remettre.py` ne stocke pas les modes Unix.** Les fichiers extraits avec Info-ZIP
+  `unzip` arrivent en `0600`, illisibles pour les conteneurs (UID `hk`, `nobody`, 472) : la pile ne démarre
+  pas après extraction. Correctif local, inclus dans le rendu : `archive-modes.py` réécrit les permissions
+  réelles (644, `start.sh` en 755) dans l'archive après `remettre.py`, sans toucher ni aux contenus ni aux
+  dates figées ; l'empreinte SHA-256 est alors recalculée. Voir `preuves/archive-fresh-start.txt`
+  (démarrage vérifié sur l'archive extraite).
+- **Poste de développement Docker rootless sans contrôleur CPU.** Sur un poste où Docker tourne en rootless et
+  où la session utilisateur n'a que les contrôleurs cgroup `memory`/`pids` délégués, Docker refuse les limites
+  CPU (« NanoCPUs can not be set, as your kernel does not support CPU CFS scheduler or the cgroup is not
+  mounted »). Ces postes démarrent la pile avec un fichier d'override local qui neutralise les clés `cpus`
+  (les limites mémoire restent appliquées) : `docker compose -f docker-compose.yml -f <override-local.yml>
+  up -d --pull never`. L'override est conservé hors du dossier de remise : `docker-compose.yml` et ses
+  limites restent ceux du jury. Récupération de l'image MinIO : `minio/minio` a été supprimé de Docker Hub
+  (fin 2026) et `quay.io/minio/minio` est passé en accès restreint ; le repli de `start.sh` échoue donc.
+  L'image exacte figée dans `images.lock.json` (empreinte `sha256:a1ea29fa…`) reste disponible dans l'archive
+  publique `jcometki/minio` (même empreinte, octet pour octet) : `docker pull
+  jcometki/minio@sha256:a1ea29fa28355559ef137d71fc570e508a214ec84ff8083e39bc5428980b015e` puis
+  `docker tag <image> hk2026/minio:2025-04-22`.
 
 ## Outils d'assistance et licences
 

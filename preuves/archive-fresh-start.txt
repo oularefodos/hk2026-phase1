@@ -1,6 +1,8 @@
-# Archive zip décompressée dans un dossier neuf ; .env fourni à part (comme le jury)
-#12 DONE 2.4s
-build sans réseau (--network none): 6 s
- Container hk2026-equipe-placeholder-postgres-exporter-1 Started 
-docker compose up -d --pull never -> /health=healthy après 9 s
-api running blackbox running cadvisor running cold-n2 running cold-n3 running grafana running hot running node-exporter running postgres-exporter running prometheus running warm-n1 running 
+# Archive zip décompressée avec unzip dans un dossier neuf ; .env fourni à part (comme le jury)
+# Poste de test : rootless Docker sans contrôleur CPU cgroup -> override local cpus=0 (README « Limites connues »)
+# Sans archive-modes.py, remettre.py produit une archive sans modes Unix : unzip extrait tout en 0600,
+# storage-init crash (PermissionError /srv/app/__init__.py), prometheus/grafana bouclent, l'API ne démarre pas.
+# 2026-12-14 : extraction vérifiée — fichiers 644, start.sh 755
+build sans réseau (--network none) : 14 s
+docker compose up -d --pull never -> /health=healthy après 16 s
+api Up (healthy) blackbox Up cadvisor Up (healthy) cold-n2 Up cold-n3 Up grafana Up hot Up (healthy) node-exporter Up postgres-exporter Up prometheus Up warm-n1 Up
